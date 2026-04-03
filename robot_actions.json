@@ -1,0 +1,254 @@
+{
+  "actions": [
+    {
+      "name": "inspect",
+      "description": "Visually inspect an object",
+      "required_affordances": [
+        "inspectable"
+      ],
+      "preconditions": {
+        "robot_camera": "free"
+      },
+      "effects": {
+        "state": "inspected"
+      },
+      "cost": 1.0,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    },
+    {
+      "name": "search_for",
+      "description": "Visually search for an object using robot camera",
+      "required_affordances": [
+        "inspectable"
+      ],
+      "preconditions": {
+        "robot_camera": "holding"
+      },
+      "effects": {
+        "robot_camera": "searched"
+      },
+      "cost": 1.5,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    },
+    {
+      "name": "grasp",
+      "description": "Grasp and pick up an object",
+      "required_affordances": [
+        "graspable"
+      ],
+      "preconditions": {
+        "robot_hand": "free"
+      },
+      "effects": {
+        "robot_hand": "holding"
+      },
+      "cost": 1.0,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    },
+    {
+      "name": "move_to",
+      "description": "Move an object to a new location",
+      "required_affordances": [
+        "movable"
+      ],
+      "preconditions": {
+        "tool": false
+      },
+      "effects": {
+        "state": "moved"
+      },
+      "cost": 0.8,
+      "risk_level": "medium",
+      "tool_affordances": [],
+      "target_affordances": [
+        "surface"
+      ]
+    },
+    {
+      "name": "remove_from",
+      "description": "Remove an object from a surface or container",
+      "required_affordances": [
+        "graspable"
+      ],
+      "preconditions": {
+        "robot_hand": "free"
+      },
+      "effects": {
+        "state": "removed"
+      },
+      "cost": 1.0,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": [
+        "surface"
+      ]
+    },
+    {
+      "name": "open",
+      "description": "Open a container or door",
+      "required_affordances": [
+        "openable"
+      ],
+      "preconditions": {
+        "robot_hand": "free"
+      },
+      "effects": {
+        "state": "open"
+      },
+      "cost": 1.2,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    },
+    {
+      "name": "close",
+      "description": "Close a container or door",
+      "required_affordances": [
+        "openable"
+      ],
+      "preconditions": {
+        "robot_hand": "free"
+      },
+      "effects": {
+        "state": "closed"
+      },
+      "cost": 1.0,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    },
+    {
+      "name": "push",
+      "description": "Push an object",
+      "required_affordances": [
+        "movable"
+      ],
+      "preconditions": {
+        "robot_hand": "free"
+      },
+      "effects": {
+        "state": "pushed"
+      },
+      "cost": 0.7,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    },
+    {
+      "name": "pull",
+      "description": "Pull an object toward the robot",
+      "required_affordances": [
+        "graspable"
+      ],
+      "preconditions": {
+        "robot_hand": "free"
+      },
+      "effects": {
+        "state": "pulled"
+      },
+      "cost": 0.7,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    },
+    {
+      "name": "rotate",
+      "description": "Rotate or twist an object",
+      "required_affordances": [
+        "rotatable"
+      ],
+      "preconditions": {
+        "robot_hand": "free"
+      },
+      "effects": {
+        "state": "rotated"
+      },
+      "cost": 0.9,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    },
+    {
+      "name": "press",
+      "description": "Press a button or surface",
+      "required_affordances": [
+        "pressable"
+      ],
+      "preconditions": {
+        "robot_hand": "free"
+      },
+      "effects": {
+        "state": "pressed"
+      },
+      "cost": 0.5,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    },
+    {
+      "name": "cut",
+      "description": "Slice an object using a sharp tool",
+      "required_affordances": [
+        "cuttable"
+      ],
+      "preconditions": {
+        "tool": true
+      },
+      "effects": {
+        "state": "cut"
+      },
+      "cost": 2.0,
+      "risk_level": "medium",
+      "tool_affordances": [
+        "cutting"
+      ],
+      "target_affordances": [
+        "cuttable"
+      ]
+    },
+    {
+      "name": "pour",
+      "description": "Pour liquid from a container into another",
+      "required_affordances": [
+        "pourable"
+      ],
+      "preconditions": {
+        "tool": true
+      },
+      "effects": {
+        "state": "poured"
+      },
+      "cost": 1.5,
+      "risk_level": "medium",
+      "tool_affordances": [
+        "pourable"
+      ],
+      "target_affordances": [
+        "container"
+      ]
+    },
+    {
+      "name": "greet",
+      "description": "Greet a person",
+      "required_affordances": [
+        "human"
+      ],
+      "preconditions": {
+        "robot_hand": "free"
+      },
+      "effects": {
+        "social": "greeted"
+      },
+      "cost": 0.5,
+      "risk_level": "low",
+      "tool_affordances": [],
+      "target_affordances": []
+    }
+  ]
+}

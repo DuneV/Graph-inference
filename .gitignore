@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+Depth-Anything-V2/
+venv/
+__pycache__/
+*.mp4
+*.pt
+*.pth
